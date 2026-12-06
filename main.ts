@@ -1,13 +1,18 @@
-// Copy the rendered poster (entry.png, next to this file) into the output
-// directory named by MAKEFUN_OUTPUT_DIR (default /output).
-// Node standard library only; no network.
-import { copyFileSync, mkdirSync } from "node:fs";
-import { dirname, join } from "node:path";
+// Copies the rendered poster next to this file into MAKEFUN_OUTPUT_DIR.
+import { copyFileSync, existsSync, mkdirSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+const source = join(here, "entry.png");
+const targetDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? "out");
 
-mkdirSync(outDir, { recursive: true });
-copyFileSync(join(here, "entry.png"), join(outDir, "entry.png"));
-console.log(join(outDir, "entry.png"));
+if (!existsSync(source)) {
+  console.error(`entry.png not found beside main.ts (looked in ${here})`);
+  process.exit(1);
+}
+
+mkdirSync(targetDir, { recursive: true });
+const destination = join(targetDir, "entry.png");
+copyFileSync(source, destination);
+console.log(`poster written to ${destination}`);

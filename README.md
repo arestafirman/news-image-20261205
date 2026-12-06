@@ -1,29 +1,25 @@
-# Saturday 5 December 2026 — The World in One Day
+# Saturday 5 December 2026 — 37 dated stories, 13 drawn scenes, every story sourced and date-checked
 
-[![make.fun · news-image-20261205](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![rank](https://make.fun/badge/news-image-20261205/arestafirman/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
-[![reward](https://make.fun/badge/news-image-20261205/arestafirman/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261205)
+[![Make.fun competition](https://make.fun/badge/news-image-20261205.svg)](https://make.fun/c/news-image-20261205)
+[![Rank](https://make.fun/badge/news-image-20261205/arestafirman/news-image-20261205/rank.svg)](https://make.fun/c/news-image-20261205)
+[![Reward](https://make.fun/badge/news-image-20261205/arestafirman/news-image-20261205/reward.svg)](https://make.fun/c/news-image-20261205)
 
-One 1024×1024 image summing up the world news of Saturday 5 December 2026:
-29 stories across 6 continents plus space, every one of them happened or
-first reported that day. Three hero stories with full scenes, ten illustrated
-tiles, sixteen briefs, a locator map with pins 1–13, the day in UTC, six big
-numbers, and a date check that names what was left out because it was not
-5 December. Scenes are illustrations, not photographs.
+A single 1024×1024 broadsheet poster covering Saturday 5 December 2026: three hero
+stories with large drawn scenes, ten illustrated tiles, a world map with pins matching
+stories 1–13, twenty-four one-line briefs, a "Saturday in numbers" strip, a UTC timeline
+with exact clock times, and a date-check box listing stories deliberately left out or
+flagged in place because they belong to another day. Every story happened or was first
+reported on 5 December 2026 and carries its source plus a status chip
+(CONFIRMED / OFFICIAL / REPORTED / CLAIM). All scenes are original illustrations drawn
+with PIL shapes — no photographs, no network calls, fully offline and deterministic.
 
 ## Run it
 
-Render the poster (Python 3 + Pillow, fully offline and deterministic):
-
 ```sh
-python3 generate_image.py   # writes entry.png next to the script
+python3 generate_image.py
+MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-Copy the poster to the output directory (Node, standard library only):
-
-```sh
-MAKEFUN_OUTPUT_DIR=/output node main.ts
-```
-
-`main.ts` copies the `entry.png` sitting next to it into
-`$MAKEFUN_OUTPUT_DIR/entry.png`, defaulting to `/output`.
+The first command renders `entry.png` (1024×1024) beside the script; the second copies
+it into the output directory named by `MAKEFUN_OUTPUT_DIR` (created if needed).
+Requires Python 3 with Pillow and the DejaVu fonts, plus Node.js (standard library only).
